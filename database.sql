@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS college_complaint_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE college_complaint_system;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  registration_no VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  mobile VARCHAR(20) DEFAULT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('student','admin') NOT NULL DEFAULT 'student',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS complaints (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  complaint_code VARCHAR(24) NOT NULL UNIQUE,
+  user_id INT UNSIGNED NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  subject VARCHAR(100) NOT NULL,
+  description VARCHAR(1500) NOT NULL,
+  priority ENUM('Normal','High','Urgent') NOT NULL DEFAULT 'Normal',
+  status ENUM('Pending','In Progress','Resolved','Rejected') NOT NULL DEFAULT 'Pending',
+  admin_note VARCHAR(1000) DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_complaint_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Online Complaint System</title>
+<style>
+:root{--navy:#082b50;--blue:#1268d8;--pale:#eef5fc;--text:#17324d;--muted:#64758b;--line:#dce6f1;--white:#fff;--green:#16834b;--orange:#c77b08;--red:#c43c45}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:var(--text);line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.topbar{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;gap:20px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #082b5020}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}.brand-icon{display:grid;place-items:center;background:#ffffff20;border-radius:10px;width:38px;height:38px;font-size:21px}.nav{display:flex;align-items:center;gap:22px;font-size:14px}.nav a:hover{color:#a8d0ff}.nav .nav-btn{border:1px solid #8eb6e2;padding:8px 13px;border-radius:8px}.menu-btn{display:none;background:transparent;color:#fff;font-size:25px}.container{width:min(1120px,92%);margin:auto}.hero{background:linear-gradient(115deg,#e5f3ff,#f6fbff);overflow:hidden}.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;min-height:390px;padding:50px 0}.eyebrow{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1.5px}.hero h1{font-size:clamp(32px,4vw,48px);line-height:1.12;color:var(--navy);margin:14px 0}.hero p{font-size:17px;color:#52677e;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{padding:11px 17px;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#0b55b5;transform:translateY(-1px)}.btn-outline{border:1px solid #9bb5d1;background:#fff;color:var(--navy)}.hero-art{min-height:260px;border-radius:24px;background:linear-gradient(140deg,#c5e3ff,#eaf5ff);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8}.hero-art:before{width:240px;height:240px;right:-30px;top:-60px}.hero-art:after{width:160px;height:160px;left:-35px;bottom:-60px}.art-card{position:relative;z-index:1;background:white;padding:25px;border-radius:18px;box-shadow:0 15px 35px #174c7c22;width:75%;transform:rotate(-3deg)}.art-card h3{color:var(--navy);margin-bottom:12px}.art-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.art-dot{width:10px;height:10px;border-radius:50%;background:#ffb13b}.art-dot.green{background:#2dbb73}.art-dot.blue{background:#3989f7}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;padding:28px 0 44px}.feature,.panel,.stat,.info-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #183d5b08}.feature{padding:23px 18px}.feature .icon{font-size:24px;background:#e9f3ff;color:var(--blue);width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:13px}.feature h3{font-size:16px;margin-bottom:6px}.feature p{font-size:13px;color:var(--muted)}.section{padding:42px 0}.section-head{text-align:center;margin-bottom:25px}.section-head h2{font-size:30px;color:var(--navy)}.section-head p{color:var(--muted);margin-top:7px}.page{display:none;min-height:70vh;padding:38px 0 55px}.page.active{display:block}.page-title{margin-bottom:24px}.page-title h1{font-size:30px;color:var(--navy)}.page-title p{color:var(--muted)}.form-wrap{max-width:760px;margin:auto}.panel{padding:27px}.panel h2{font-size:22px;margin-bottom:7px;color:var(--navy)}.subtext{color:var(--muted);font-size:14px;margin-bottom:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#294762}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8e6;border-radius:8px;padding:11px 12px;background:#fff;outline:none;color:var(--text)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1268d81a}.field textarea{resize:vertical;min-height:120px}.hint{font-size:12px;color:var(--muted)}.form-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.notice{padding:13px 15px;border-radius:9px;background:#eaf5ff;color:#24547e;font-size:13px;margin-bottom:18px}.notice.success{background:#e8f8ef;color:#176a3d}.notice.error{background:#fff0f0;color:#a12831}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}.stat{padding:20px}.stat span{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:30px;color:var(--navy);margin-top:5px}.stat.blue strong{color:#1976e8}.stat.orange strong{color:#ce870e}.stat.green strong{color:#16834b}.stat.red strong{color:#c43c45}.table-wrap{overflow-x:auto}.data-table{width:100%;border-collapse:collapse;min-width:600px}.data-table th,.data-table td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);font-size:13px}.data-table th{background:#f6f9fd;color:#52677e;font-size:12px;text-transform:uppercase;letter-spacing:.4px}.status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}.status.pending{background:#fff1d4;color:#98600a}.status.progress{background:#e4f0ff;color:#185db4}.status.resolved{background:#e1f7e9;color:#167341}.status.rejected{background:#ffe5e5;color:#a32932}.dashboard-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}.side-card{padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px}.side-card h3{margin-bottom:12px;color:var(--navy)}.side-links{display:grid;gap:8px}.side-links button{text-align:left;background:#f3f7fc;padding:11px;border-radius:8px;color:#284762}.side-links button:hover{background:#e4f0ff;color:var(--blue)}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.info-card{padding:24px}.info-card .big-icon{font-size:26px;margin-bottom:10px}.info-card h3{margin-bottom:8px}.info-card p{color:var(--muted);font-size:14px}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}.contact-item{padding:14px 0;border-bottom:1px solid var(--line)}.contact-item strong{display:block;color:var(--navy)}.footer{background:#062544;color:#d9e8f7;padding:30px 0 18px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer p,.footer a{font-size:13px;color:#c4d6e8}.footer-links{display:flex;gap:18px}.copyright{border-top:1px solid #ffffff24;margin-top:20px;padding-top:15px;text-align:center;font-size:12px;color:#9fb8d1}.empty{text-align:center;color:var(--muted);padding:28px}.small-link{color:var(--blue);font-weight:700;font-size:13px;background:transparent}.hide{display:none!important}
+@media(max-width:800px){.topbar{padding:0 4%;height:62px}.menu-btn{display:block}.nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--navy);padding:18px 5%;flex-direction:column;align-items:stretch;gap:15px}.nav.open{display:flex}.hero-inner{grid-template-columns:1fr;padding:38px 0}.hero-art{min-height:230px}.features{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.contact-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.page-title h1{font-size:26px}}
+@media(max-width:430px){.features{grid-template-columns:1fr}.brand{font-size:15px}.brand-icon{width:32px;height:32px}.panel{padding:19px}.stat{padding:15px}.stat strong{font-size:25px}.hero h1{font-size:34px}.footer-inner{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-icon">🎓</span><span>College Complaint System</span></a>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#" onclick="showPage('home');return false">Home</a>
+    <a href="#" onclick="showPage('about');return false">About</a>
+    <a href="#" onclick="showPage('contact');return false">Contact</a>
+    <a class="nav-btn" href="#" onclick="showPage('login');return false">Login</a>
+    <a class="nav-btn" href="#" onclick="showPage('register');return false">Register</a>
+    <a class="nav-btn" href="#" onclick="logout();return false">Logout</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page active" style="padding:0">
+  <div class="hero"><div class="container hero-inner">
+    <div><div class="eyebrow">A better campus starts with your voice</div><h1>College Online<br>Complaint System</h1><p>Your voice matters. Report campus issues, track your complaints, and help make your college a safer, better place for everyone.</p>
+      <div class="actions"><button class="btn btn-primary" onclick="showPage('complaint')">＋ File a Complaint</button><button class="btn btn-outline" onclick="showPage('track')">Track Complaint →</button></div>
+    </div>
+    <div class="hero-art"><div class="art-card"><h3>Complaint progress</h3><div class="art-row"><span class="art-dot"></span><span>Complaint submitted</span></div><div class="art-row"><span class="art-dot blue"></span><span>Department reviewing</span></div><div class="art-row"><span class="art-dot green"></span><span>Resolution and feedback</span></div></div></div>
+  </div></div>
+  <div class="container features">
+    <div class="feature"><div class="icon">📝</div><h3>Easy to Use</h3><p>Submit a complaint through a simple online form.</p></div>
+    <div class="feature"><div class="icon">🔎</div><h3>Track Status</h3><p>Check progress with your complaint ID.</p></div>
+    <div class="feature"><div class="icon">🔒</div><h3>Transparent Process</h3><p>Keep complaint information organised and clear.</p></div>
+    <div class="feature"><div class="icon">🏫</div><h3>Better Campus</h3><p>Help the college identify and resolve issues.</p></div>
+  </div>
+  <div class="section" style="background:#fff"><div class="container"><div class="section-head"><h2>How It Works</h2><p>Three simple steps to report and follow an issue.</p></div><div class="info-grid">
+    <div class="info-card"><div class="big-icon">①</div><h3>Submit</h3><p>Enter your student details, choose a category and describe the issue.</p></div>
+    <div class="info-card"><div class="big-icon">②</div><h3>Track</h3><p>Use your complaint ID to check the latest status.</p></div>
+    <div class="info-card"><div class="big-icon">③</div><h3>Resolve</h3><p>The concerned department can review the issue and record a resolution.</p></div>
+  </div></div></div>
+</section>
+
+<section id="login" class="page"><div class="container form-wrap"><div class="panel"><h2>Login to Your Account</h2><p class="subtext">Access your dashboard and manage your complaints.</p><div id="loginMsg"></div><form onsubmit="demoLogin(event)"><div class="field"><label for="loginId">Registration Number or Email</label><input id="loginId" required placeholder="e.g. 230123 or student@example.com"></div><div class="field" style="margin-top:15px"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required minlength="4" placeholder="Enter password"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Login</button><button class="btn btn-outline" type="button" onclick="showPage('register')">Create Account</button></div><p class="hint" style="margin-top:15px">Demo frontend only: this form does not verify a real account.</p></form></div></div></section>
+
+<section id="register" class="page"><div class="container form-wrap"><div class="panel"><h2>Student Registration</h2><p class="subtext">Create an account to submit and track complaints.</p><div id="registerMsg"></div><form onsubmit="demoRegister(event)"><div class="form-grid">
+<div class="field"><label>Full Name *</label><input id="regName" required placeholder="Enter full name"></div>
+<div class="field"><label>Registration Number *</label><input id="regNo" required placeholder="Enter registration number"></div>
+<div class="field"><label>Email Address *</label><input id="regEmail" type="email" required placeholder="name@example.com"></div>
+<div class="field"><label>Mobile Number</label><input id="regMobile" type="tel" pattern="[0-9 +()-]{10,15}" placeholder="Enter mobile number"></div>
+
+
+<!-- <div class="field"><label>Password *</label><input type="password" required minlength="4" placeholder="Create password"></div> -->
+
+<!-- <div class="field"><label>Confirm Password *</label><input type="password" required minlength="4" placeholder="Confirm password"></div> -->
+
+
+<div class="field">
+    <label>Password *</label>
+    <input id="regPassword" type="password"
+           required minlength="8"
+           placeholder="Create password">
+</div>
+
+<div class="field">
+    <label>Confirm Password *</label>
+    <input id="regConfirmPassword" type="password"
+           required minlength="8"
+           placeholder="Confirm password">
+</div>
+
+
+
+</div><div class="form-actions"><button class="btn btn-primary" type="submit">Register</button><button class="btn btn-outline" type="button" onclick="showPage('login')">Already registered? Login</button></div></form></div></div></section>
+
+<section id="dashboard" class="page"><div class="container"><div class="page-title"><h1>Student Dashboard</h1><p id="welcomeText">Welcome! Here is your complaint summary.</p></div>
+<div class="stats"><div class="stat blue"><span>Total Complaints</span><strong id="totalCount">0</strong></div><div class="stat orange"><span>Pending</span><strong id="pendingCount">0</strong></div><div class="stat"><span>In Progress</span><strong id="progressCount">0</strong></div><div class="stat green"><span>Resolved</span><strong id="resolvedCount">0</strong></div></div>
+<div class="dashboard-grid"><div class="panel"><h2>Recent Complaints</h2><p class="subtext">Your submitted complaint records appear here.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Complaint ID</th><th>Date</th><th>Subject</th><th>Status</th></tr></thead><tbody id="complaintRows"></tbody></table></div><div id="emptyComplaints" class="empty">No complaints submitted yet.</div></div>
+<aside class="side-card"><h3>Quick Actions</h3><div class="side-links"><button onclick="showPage('complaint')">＋ File a Complaint</button><button onclick="showPage('track')">⌕ Track Complaint</button><button onclick="showPage('contact')">✉ Contact Support</button>  <button onclick="showPage('changePassword')">
+    🔒 Change Password
+</button>   </div><p class="hint" style="margin-top:18px">Keep your complaint ID for future reference.</p></aside></div></div></section>
+
+<section id="complaint" class="page"><div class="container form-wrap"><div class="panel"><h2>File a Complaint</h2><p class="subtext">Fill in the details below to submit your complaint.</p><div class="notice">Please provide accurate information so the concerned department can understand the issue.</div><div id="complaintMsg"></div><form onsubmit="submitComplaint(event)"><div class="form-grid">
+<div class="field"><label for="studentName">Student Name *</label><input id="studentName" required placeholder="Enter your name"></div>
+<div class="field"><label for="studentReg">Registration Number *</label><input id="studentReg" required placeholder="Enter registration number"></div>
+<div class="field"><label for="studentEmail">Email Address *</label><input id="studentEmail" type="email" required placeholder="name@example.com"></div>
+<div class="field"><label for="category">Complaint Category *</label><select id="category" required><option value="">-- Select Category --</option><option>Classroom / Infrastructure</option><option>Library</option><option>Laboratory Equipment</option><option>Faculty / Teaching</option><option>Examination</option><option>Hostel</option><option>Fees / Accounts</option><option>Cleanliness / Sanitation</option><option>Internet / Computer Lab</option><option>Other</option></select></div>
+<div class="field full"><label for="subject">Subject *</label><input id="subject" required maxlength="100" placeholder="Short title for your complaint"></div>
+<div class="field full"><label for="description">Complaint Description *</label><textarea id="description" required minlength="10" maxlength="1500" placeholder="Explain the issue, including relevant details..."></textarea><span class="hint">10–1500 characters. Do not include passwords or sensitive personal information.</span></div>
+<div class="field full"><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+</div><div class="form-actions"><button class="btn btn-primary" type="submit">Submit Complaint</button><button class="btn btn-outline" type="reset">Clear Form</button></div><p class="hint" style="margin-top:12px">Demo: records are stored only in this browser using local storage. A PHP/MySQL backend is needed for real multi-user use.</p></form></div></div></section>
+
+<section id="track" class="page"><div class="container form-wrap"><div class="panel"><h2>Track Your Complaint</h2><p class="subtext">Enter your complaint ID to view its current status.</p><form onsubmit="trackComplaint(event)"><div class="field"><label for="trackId">Complaint ID *</label><input id="trackId" required placeholder="e.g. CMP-123456"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Track Complaint</button></div></form><div id="trackResult" style="margin-top:20px"></div><hr style="border:0;border-top:1px solid var(--line);margin:23px 0"><h3 style="font-size:16px;margin-bottom:12px">Complaint Status Guide</h3><p style="margin:8px 0"><span class="status pending">Pending</span> &nbsp; Submitted and awaiting review.</p><p style="margin:8px 0"><span class="status progress">In Progress</span> &nbsp; Being reviewed by the department.</p><p style="margin:8px 0"><span class="status resolved">Resolved</span> &nbsp; A resolution has been recorded.</p></div></div></section>
+
+<section id="about" class="page"><div class="container"><div class="page-title"><h1>About Us</h1><p>Building a better college together.</p></div><div class="panel" style="margin-bottom:20px"><h2>College Online Complaint System</h2><p style="color:var(--muted);margin-top:12px">The College Online Complaint System is a student-focused web project designed to make complaint submission and tracking more organised. It provides a central place where students can describe campus issues and check complaint progress. The goal is to support timely communication, transparency and continuous improvement in the college environment.</p></div><div class="info-grid"><div class="info-card"><div class="big-icon">🎯</div><h3>Our Mission</h3><p>Provide a clear and accessible way for students to report concerns.</p></div><div class="info-card"><div class="big-icon">🔭</div><h3>Our Vision</h3><p>Encourage a responsive, supportive and student-friendly campus.</p></div><div class="info-card"><div class="big-icon">🤝</div><h3>Our Values</h3><p>Respect, accountability, fairness and continuous improvement.</p></div></div><div class="panel" style="margin-top:20px"><h3>Project Information</h3><p style="margin-top:8px">Project: College Online Complaint System</p><p>Technology: HTML, CSS and JavaScript (frontend prototype)</p><p>Future scope: PHP backend, MySQL database and secure login.</p></div></div></section>
+
+<section id="contact" class="page"><div class="container"><div class="page-title"><h1>Contact Us</h1><p>Have a question about the complaint process? Send us a message.</p></div><div class="contact-grid"><div class="panel"><h2>Support Information</h2><p class="subtext">Replace the sample details below with your college's official contact information.</p><div class="contact-item"><strong>✉ Email</strong><span>alisalman964835@gmail.com</span></div><div class="contact-item"><strong>☎ Phone</strong><span>+91 9838526540</span></div><div class="contact-item"><strong>⌖ Location</strong><span>Government Polytechnic, Adampur , Tarabganj (Gonda), Uttar Pradesh, India</span></div><div class="contact-item"><strong>◷ Office Hours</strong><span>Monday–Friday, 9:00 AM–5:00 PM</span></div></div><div class="panel"><h2>Send a Message</h2><p class="subtext">This demo form shows a confirmation in your browser.</p><div id="contactMsg"></div><form onsubmit="sendMessage(event)"><div class="field"><label for="contactName">Your Name *</label><input id="contactName" required placeholder="Enter your name"></div><div class="field" style="margin-top:13px"><label for="contactEmail">Your Email *</label><input id="contactEmail" type="email" required placeholder="name@example.com"></div><div class="field" style="margin-top:13px"><label for="contactMessage">Message *</label><textarea id="contactMessage" required minlength="5" placeholder="How can we help?"></textarea></div><div class="form-actions"><button class="btn btn-primary" type="submit">Send Message</button></div></form></div></div></div></section>
+
+<section id="admin" class="page"><div class="container"><div class="page-title"><h1>Admin Dashboard</h1>  <button class="btn btn-primary"
+        onclick="showPage('changePassword')">
+    🔒 Change Password
+</button>     <p>Demo view of all complaints submitted in this browser.</p></div><div class="notice">Prototype only. Real administrator access must be protected by server-side authentication and permissions.</div><div class="stats"><div class="stat blue"><span>Total Complaints</span><strong id="adminTotal">0</strong></div><div class="stat orange"><span>Pending</span><strong id="adminPending">0</strong></div><div class="stat"><span>In Progress</span><strong id="adminProgress">0</strong></div><div class="stat green"><span>Resolved</span><strong id="adminResolved">0</strong></div></div><div class="panel"><h2>All Complaints</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Student</th><th>Category</th><th>Subject</th><th>Date</th><th>Status</th><th>Update</th></tr></thead><tbody id="adminRows"></tbody></table></div><div id="adminEmpty" class="empty">No complaints to display.</div></div></div></section>
+
+<section id="changePassword" class="page">
+    <div class="container">
+        <div class="page-title">
+            <h1>Change Password</h1>
+            <p>Update your account password securely.</p>
+        </div>
+
+        <div class="panel" style="max-width:500px; margin:auto;">
+            <form onsubmit="changePassword(event)">
+
+                <div class="field">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword"
+                           minlength="8" required>
+                </div>
+
+                <div class="field">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                           minlength="8" required>
+                </div>
+
+                <p id="passwordMsg"></p>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Password
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-inner"><div><a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-icon">🎓</span><span>College Complaint System</span></a><p style="margin-top:9px">Your voice helps build a better campus.</p></div><div class="footer-links"><a href="#" onclick="showPage('home');return false">Home</a><a href="#" onclick="showPage('about');return false">About</a><a href="#" onclick="showPage('contact');return false">Contact</a><a href="#" onclick="showPage('login');return false">Admin login<a></div></div><div class="copyright">© 2026 College Online Complaint System | Academic Project Prototype | <b> Devlop By Er.Ali </b></div></div></footer>
+
+<script>
+const STORAGE_KEY='collegeComplaintSystemDemoV1';
+function getComplaints(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return []}}
+function saveComplaints(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+
+// function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');document.getElementById('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='dashboard'||id==='admin')renderDashboard();if(id==='complaint'&&sessionStorage.getItem('demoName')){document.getElementById('studentName').value=sessionStorage.getItem('demoName');document.getElementById('studentReg').value=sessionStorage.getItem('demoReg')||'';document.getElementById('studentEmail').value=sessionStorage.getItem('demoEmail')||''}}
+
+
+async function logout() {
+    try {
+        const response = await fetch('api/logout.php', {
+            method: 'POST',
+            credentials: 'same-origin'
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            alert(data.message || 'Logout failed.');
+            return;
+        }
+
+        sessionStorage.clear();
+        showPage('home');
+        alert('Logout successful.');
+
+    } catch (error) {
+        alert('Logout nahi ho paya. Please try again.');
+    }
+}
+
+
+
+
+
+
+function showPage(id) {
+    // Admin Dashboard ke liye login aur role check
+    if (id === 'admin') {
+        const user = JSON.parse(
+            sessionStorage.getItem('loggedInUser') || 'null'
+        );
+
+        if (!user || user.role !== 'admin') {
+            alert('Admin access required. Please login first.');
+            id = 'login';
+        }
+    }
+
+    document.querySelectorAll('.page').forEach(p =>
+        p.classList.remove('active')
+    );
+
+    const page = document.getElementById(id);
+    if (page) page.classList.add('active');
+
+    document.getElementById('nav').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (id === 'dashboard' || id === 'admin') {
+        renderDashboard();
+    }
+
+    if (id === 'complaint' && sessionStorage.getItem('demoName')) {
+        document.getElementById('studentName').value =
+            sessionStorage.getItem('demoName');
+
+        document.getElementById('studentReg').value =
+            sessionStorage.getItem('demoReg') || '';
+
+        document.getElementById('studentEmail').value =
+            sessionStorage.getItem('demoEmail') || '';
+    }
+}
+
+
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusClass(s){return s==='Resolved'?'resolved':s==='In Progress'?'progress':s==='Rejected'?'rejected':'pending'}
+function statusBadge(s){return `<span class="status ${statusClass(s)}">${safe(s)}</span>`}
+// function demoLogin(e){e.preventDefault();const id=document.getElementById('loginId').value.trim();sessionStorage.setItem('demoName',id);sessionStorage.setItem('demoReg',id);document.getElementById('welcomeText').textContent='Welcome, '+id+'! Here is your complaint summary.';showPage('dashboard')}
+
+
+
+
+async function demoLogin(e) {
+    e.preventDefault();
+
+    const loginId = document.getElementById('loginId').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    const msg = document.getElementById('loginMsg');
+    msg.innerHTML = '<div class="notice">Logging in...</div>';
+
+    try {
+        const response = await fetch('api/login.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                login_id: loginId,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            msg.innerHTML = '<div class="notice error"></div>';
+            msg.firstElementChild.textContent =
+                data.message || 'Login failed.';
+            return;
+        }
+
+        sessionStorage.setItem('demoName', data.user.full_name);
+        sessionStorage.setItem(
+            'demoReg',
+            data.user.registration_no || ''
+        );
+        sessionStorage.setItem('demoEmail', data.user.email || '');
+
+
+
+
+sessionStorage.setItem(
+    'loggedInUser',
+    JSON.stringify(data.user)
+);
+
+
+
+
+
+        document.getElementById('welcomeText').textContent =
+            'Welcome, ' + data.user.full_name +
+            '! Here is your complaint summary.';
+
+        showPage(
+            data.user.role === 'admin' ? 'admin' : 'dashboard'
+        );
+
+    } catch (error) {
+        msg.innerHTML =
+            '<div class="notice error">Server se connection nahi ho paya. Apache, MySQL aur API URL check karein.</div>';
+    }
+}
+
+
+// line cahnge
+
+// function demoRegister(e){e.preventDefault();sessionStorage.setItem('demoName',document.getElementById('regName').value.trim());sessionStorage.setItem('demoReg',document.getElementById('regNo').value.trim());sessionStorage.setItem('demoEmail',document.getElementById('regEmail').value.trim());document.getElementById('registerMsg').innerHTML='<div class="notice success">Demo registration complete in this browser. Connect a backend to create a real account.</div>';document.querySelector('#register form').reset()}
+
+
+
+async function demoRegister(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('regName').value.trim();
+    const registration_no = document.getElementById('regNo').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const mobile = document.getElementById('regMobile').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+    const msg = document.getElementById('registerMsg');
+
+    if (password !== confirmPassword) {
+        msg.textContent = 'Passwords do not match.';
+        return;
+    }
+
+    msg.textContent = 'Creating account...';
+
+    try {
+        const response = await fetch('api/register.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                name,
+                registration_no,
+                email,
+                mobile,
+                password
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            msg.textContent = data.message || 'Registration failed.';
+            return;
+        }
+
+        msg.textContent = data.message;
+        document.querySelector('#register form').reset();
+
+    } catch (error) {
+        msg.textContent =
+            'Server connection failed. Check XAMPP and API URL.';
+    }
+}
+
+
+// function submitComplaint(e){e.preventDefault();const list=getComplaints();const id='CMP-'+Math.floor(100000+Math.random()*900000);const item={id,name:document.getElementById('studentName').value.trim(),reg:document.getElementById('studentReg').value.trim(),email:document.getElementById('studentEmail').value.trim(),category:document.getElementById('category').value,subject:document.getElementById('subject').value.trim(),description:document.getElementById('description').value.trim(),priority:document.getElementById('priority').value,status:'Pending',date:new Date().toLocaleDateString('en-IN')};list.unshift(item);saveComplaints(list);sessionStorage.setItem('demoName',item.name);sessionStorage.setItem('demoReg',item.reg);sessionStorage.setItem('demoEmail',item.email);document.getElementById('complaintMsg').innerHTML=`<div class="notice success">Complaint submitted in this demo! Your Complaint ID is <strong>${safe(id)}</strong>. Save it to track your complaint.</div>`;document.getElementById('trackId').value=id;document.querySelector('#complaint form').reset();renderDashboard()}
+
+
+
+
+async function submitComplaint(e) {
+    e.preventDefault();
+
+    const msg = document.getElementById('complaintMsg');
+
+    const complaint = {
+        category: document.getElementById('category').value,
+        subject: document.getElementById('subject').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        priority: document.getElementById('priority').value
+    };
+
+    msg.textContent = 'Submitting complaint...';
+
+    try {
+        const response = await fetch('api/complaints.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify(complaint)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            msg.textContent = data.message || 'Complaint submit nahi hui.';
+            return;
+        }
+
+        msg.textContent =
+            data.message + ' Complaint ID: ' + data.complaint_id;
+
+        document.getElementById('trackId').value = data.complaint_id;
+        document.querySelector('#complaint form').reset();
+
+        renderDashboard();
+
+    } catch (error) {
+        msg.textContent =
+            'Server connection failed. XAMPP aur API URL check karo.';
+    }
+}
+
+
+
+
+// function trackComplaint(e){e.preventDefault();const id=document.getElementById('trackId').value.trim().toUpperCase();const item=getComplaints().find(c=>c.id.toUpperCase()===id);const box=document.getElementById('trackResult');if(!item){box.innerHTML='<div class="notice error">No complaint found with this ID in this browser. Check the ID or submit a demo complaint first.</div>';return}box.innerHTML=`<div class="panel" style="box-shadow:none;background:#f8fbff"><h3 style="margin-bottom:12px">Complaint Details</h3><p><strong>Complaint ID:</strong> ${safe(item.id)}</p><p><strong>Subject:</strong> ${safe(item.subject)}</p><p><strong>Category:</strong> ${safe(item.category)}</p><p><strong>Submitted:</strong> ${safe(item.date)}</p><p style="margin-top:8px"><strong>Status:</strong> ${statusBadge(item.status)}</p><p style="margin-top:8px"><strong>Description:</strong> ${safe(item.description)}</p></div>`}
+
+
+
+
+async function trackComplaint(e) {
+    e.preventDefault();
+
+    const id = document.getElementById('trackId').value.trim();
+    const box = document.getElementById('trackResult');
+
+    if (!id) {
+        box.textContent = 'Please enter your Complaint ID.';
+        return;
+    }
+
+    box.textContent = 'Searching complaint...';
+
+    try {
+        const response = await fetch(
+            'api/complaints.php?complaint_id=' + encodeURIComponent(id),
+            {
+                method: 'GET',
+                credentials: 'same-origin'
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            box.textContent = data.message || 'Complaint could not be found.';
+            return;
+        }
+
+        const item = data.complaint;
+
+        box.replaceChildren();
+
+        const panel = document.createElement('div');
+        panel.className = 'panel';
+        panel.style.boxShadow = 'none';
+
+        const title = document.createElement('h3');
+        title.textContent = 'Complaint Details';
+        panel.appendChild(title);
+
+        const fields = [
+            ['Complaint ID', item.complaint_code],
+            ['Subject', item.subject],
+            ['Category', item.category],
+            ['Submitted', item.created_at],
+            ['Status', item.status],
+            ['Description', item.description]
+        ];
+
+        fields.forEach(([label, value]) => {
+            const p = document.createElement('p');
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value || 'N/A'));
+            panel.appendChild(p);
+        });
+
+        box.appendChild(panel);
+
+    } catch (error) {
+        box.textContent =
+            'Server connection failed. Please check XAMPP.';
+    }
+}
+
+
+
+// function renderDashboard(){const list=getComplaints();const count=s=>list.filter(c=>c.status===s).length;[['totalCount',list.length],['pendingCount',count('Pending')],['progressCount',count('In Progress')],['resolvedCount',count('Resolved')],['adminTotal',list.length],['adminPending',count('Pending')],['adminProgress',count('In Progress')],['adminResolved',count('Resolved')]].forEach(([id,n])=>{const el=document.getElementById(id);if(el)el.textContent=n});const rows=document.getElementById('complaintRows');if(rows)rows.innerHTML=list.length?list.map(c=>`<tr><td>${safe(c.id)}</td><td>${safe(c.date)}</td><td>${safe(c.subject)}</td><td>${statusBadge(c.status)}</td></tr>`).join(''):'';const empty=document.getElementById('emptyComplaints');if(empty)empty.classList.toggle('hide',list.length>0);const ar=document.getElementById('adminRows');if(ar)ar.innerHTML=list.length?list.map(c=>`<tr><td>${safe(c.id)}</td><td>${safe(c.name)}</td><td>${safe(c.category)}</td><td>${safe(c.subject)}</td><td>${safe(c.date)}</td><td>${statusBadge(c.status)}</td><td><select aria-label="Update complaint status" onchange="updateStatus('${safe(c.id)}',this.value)"><option ${c.status==='Pending'?'selected':''}>Pending</option><option ${c.status==='In Progress'?'selected':''}>In Progress</option><option ${c.status==='Resolved'?'selected':''}>Resolved</option><option ${c.status==='Rejected'?'selected':''}>Rejected</option></select></td></tr>`).join(''):'';const ae=document.getElementById('adminEmpty');if(ae)ae.classList.toggle('hide',list.length>0)}
+// function updateStatus(id,status){const list=getComplaints();const item=list.find(c=>c.id===id);if(item){item.status=status;saveComplaints(list);renderDashboard()}}
+
+
+
+
+async function changePassword(event) {
+    event.preventDefault();
+
+    const currentPassword =
+        document.getElementById('currentPassword').value;
+
+    const newPassword =
+        document.getElementById('newPassword').value;
+
+    const confirmPassword =
+        document.getElementById('confirmPassword').value;
+
+    const message = document.getElementById('passwordMsg');
+
+    message.textContent = 'Please wait...';
+
+    try {
+        const response = await fetch('api/changepass.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                current_password: currentPassword,
+                new_password: newPassword,
+                confirm_password: confirmPassword
+            })
+        });
+
+        const data = await response.json();
+
+        message.textContent = data.message;
+
+        if (data.ok) {
+            document.querySelector('#changePassword form').reset();
+        }
+
+    } catch (error) {
+        message.textContent = 'Something went wrong. Please try again.';
+    }
+}
+
+
+
+
+
+async function renderDashboard() {
+    const rows = document.getElementById('complaintRows');
+    const adminRows = document.getElementById('adminRows');
+
+    try {
+        const response = await fetch('api/complaints.php', {
+            credentials: 'same-origin'
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            if (rows) rows.innerHTML =
+                '<tr><td colspan="4">Please log in to view complaints.</td></tr>';
+            if (adminRows) adminRows.innerHTML =
+                '<tr><td colspan="7">Unable to load complaints.</td></tr>';
+            return;
+        }
+
+        const list = data.complaints || [];
+        const count = status =>
+            list.filter(c => c.status === status).length;
+
+        [
+            ['totalCount', list.length],
+            ['pendingCount', count('Pending')],
+            ['progressCount', count('In Progress')],
+            ['resolvedCount', count('Resolved')],
+            ['adminTotal', list.length],
+            ['adminPending', count('Pending')],
+            ['adminProgress', count('In Progress')],
+            ['adminResolved', count('Resolved')]
+        ].forEach(([id, number]) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = number;
+        });
+
+        if (rows) {
+            rows.innerHTML = list.length ? list.map(c => `
+                <tr>
+                    <td>${safe(c.complaint_code)}</td>
+                    <td>${safe(c.created_at)}</td>
+                    <td>${safe(c.subject)}</td>
+                    <td>${statusBadge(c.status)}</td>
+                </tr>
+            `).join('') : `
+                <tr><td colspan="4">No complaints submitted yet.</td></tr>
+            `;
+        }
+
+        const empty = document.getElementById('emptyComplaints');
+        if (empty) empty.classList.add('hide');
+
+        if (adminRows) {
+            adminRows.innerHTML = list.length ? list.map(c => `
+                <tr>
+                    <td>${safe(c.complaint_code)}</td>
+                    <td>${safe(c.full_name || sessionStorage.getItem('demoName') || 'Student')}</td>
+                    <td>${safe(c.category)}</td>
+                    <td>${safe(c.subject)}</td>
+                    <td>${safe(c.created_at)}</td>
+                    <td>${statusBadge(c.status)}</td>
+                    <td>
+                        <select aria-label="Update complaint status"
+                            onchange="updateStatus('${safe(c.complaint_code)}', this.value)">
+                            ${['Pending', 'In Progress', 'Resolved', 'Rejected'].map(s =>
+                                `<option value="${s}" ${c.status === s ? 'selected' : ''}>${s}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                </tr>
+            `).join('') : `
+                <tr><td colspan="7">No complaints to display.</td></tr>
+            `;
+        }
+
+        const adminEmpty = document.getElementById('adminEmpty');
+        if (adminEmpty) adminEmpty.classList.add('hide');
+
+    } catch (error) {
+        if (rows) rows.innerHTML =
+            '<tr><td colspan="4">Server connection failed.</td></tr>';
+        if (adminRows) adminRows.innerHTML =
+            '<tr><td colspan="7">Server connection failed.</td></tr>';
+    }
+}
+
+async function updateStatus(id, status) {
+    try {
+        const response = await fetch('api/admin_update.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                complaint_id: id,
+                status: status
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            alert(data.message || 'Status update failed.');
+            await renderDashboard();
+            return;
+        }
+
+        alert('Complaint status updated successfully.');
+        await renderDashboard();
+
+    } catch (error) {
+        alert('Server connection failed.');
+    }
+}
+
+
+
+
+function sendMessage(e){e.preventDefault();document.getElementById('contactMsg').innerHTML='<div class="notice success">Thank you! This demo has validated your message. Connect a backend or email service to send it to college support.</div>';e.target.reset()}
+renderDashboard();
+</script>
+</body>
+</html>
